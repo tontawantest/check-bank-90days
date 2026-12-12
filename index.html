@@ -1,18 +1,360 @@
-// 1. บังคับเวลาปัจจุบันให้เป็นเวลาไทย (UTC+7) เสมอ
-const now = new Date();
-const thaiNow = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Bangkok" }));
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: 'Prompt', sans-serif;
+  }
+  body {
+    margin: 0;
+    padding: 12px;
+    background-color: transparent;
+    display: flex;
+    justify-content: center;
+  }
+  .container {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    width: 100%;
+    max-width: 440px;
+    padding: 22px;
+    color: #1e293b;
+  }
+  .header-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .header-sub {
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 16px;
+  }
+  .input-group {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  input[type="text"] {
+    flex: 1;
+    padding: 11px 14px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #1e293b;
+    outline: none;
+    transition: all 0.2s;
+  }
+  input[type="text"]:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  }
+  .btn-clear {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+    border-radius: 10px;
+    padding: 0 14px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-clear:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+  }
+  .btn-check {
+    width: 100%;
+    padding: 11px;
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-check:hover {
+    background: #1d4ed8;
+  }
 
-// 2. สมมติตัวแปร startDate คือวันเวลาที่กรอก (ตีความเป็นเวลาไทย)
-// หากรับค่าเป็น "YYYY-MM-DDTHH:mm" จาก input datetime-local สามารถแปลงได้แบบนี้:
-// const startDate = new Date(inputValue + "+07:00");
+  /* แถบแจ้งเตือนด้านล่าง (Popup Card) */
+  .popup-box {
+    margin-top: 18px;
+    padding: 16px;
+    border-radius: 12px;
+    display: none;
+    animation: slideUp 0.25s ease-out;
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 
-// 3. คำนวณส่วนต่างเป็น วัน ชั่วโมง นาที (ตัดเศษวินาทีทิ้ง ไม่ปัดขึ้น)
-const diffMs = thaiNow - startDate;
-const totalMinutes = Math.floor(diffMs / (1000 * 60));
+  /* โทนสีแดง (ไม่ถึง 90 วัน) */
+  .popup-red {
+    background: #fef2f2;
+    border: 1.5px solid #fecaca;
+    color: #991b1b;
+  }
+  .popup-red .status-title {
+    color: #dc2626;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
 
-const days = Math.floor(totalMinutes / (60 * 24));
-const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
-const minutes = totalMinutes % 60;
+  /* โทนสีเขียว (ถึง 90 วันหรือมากกว่า) */
+  .popup-green {
+    background: #f0fdf4;
+    border: 1.5px solid #bbf7d0;
+    color: #166534;
+  }
+  .popup-green .status-title {
+    color: #16a34a;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
 
-// ข้อความแสดงผล:
-const resultText = `ผ่านมาแล้วทั้งหมด ${days} วัน ${hours} ชั่วโมง ${minutes} นาที`;
+  /* โทนสีเหลือง (กรอกรูปแบบผิด) */
+  .popup-warn {
+    background: #fffbeb;
+    border: 1.5px solid #fde68a;
+    color: #92400e;
+    font-size: 13px;
+  }
+
+  .duration-detail {
+    font-size: 12px;
+    opacity: 0.85;
+    margin-bottom: 10px;
+  }
+
+  /* กล่องข้อความสำหรับคัดลอก */
+  .copy-area {
+    background: #ffffff;
+    border: 1px solid #86efac;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 10px;
+    position: relative;
+  }
+  .copy-text {
+    font-size: 13px;
+    color: #1e293b;
+    line-height: 1.6;
+    white-space: pre-line;
+    margin: 0;
+  }
+  .btn-copy {
+    margin-top: 10px;
+    width: 100%;
+    padding: 8px 12px;
+    background: #16a34a;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background 0.2s;
+  }
+  .btn-copy:hover {
+    background: #15803d;
+  }
+  .btn-copy.copied {
+    background: #0f172a;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header-title">ตรวจสอบสถานะเคลื่อนไหว (90 วัน)</div>
+  <div class="header-sub">วางวันที่และเวลา (เวลาไทย UTC+7) รูปแบบ วว/ดด/ปปปป ชม:นท (เช่น 12/12/2026 01:27)</div>
+
+  <div class="input-group">
+    <input type="text" id="dateTimeInput" placeholder="เช่น 12/12/2026 01:27" oninput="autoCheck()" onpaste="setTimeout(autoCheck, 10)">
+    <button class="btn-clear" onclick="clearInput()" title="ล้างค่า">ล้าง</button>
+  </div>
+
+  <button class="btn-check" onclick="check90Days()">ตรวจสอบเงื่อนไข</button>
+
+  <!-- ป๊อปอัพแจ้งเตือนด้านล่าง -->
+  <div id="popupResult" class="popup-box"></div>
+</div>
+
+<script>
+  const templateText = `ย้าย ไม่เคลื่อนไหวเกิน 3 เดือน\n-เคลื่อนไหวล่าสุด/\n-แหล่งที่มาเก่า/`;
+  const THAI_OFFSET_MS = 7 * 60 * 60 * 1000;
+
+  function autoCheck() {
+    const val = document.getElementById('dateTimeInput').value.trim();
+    if (val.length >= 15) {
+      check90Days();
+    } else if (val.length === 0) {
+      document.getElementById('popupResult').style.display = 'none';
+    }
+  }
+
+  function clearInput() {
+    const input = document.getElementById('dateTimeInput');
+    input.value = '';
+    input.focus();
+    document.getElementById('popupResult').style.display = 'none';
+  }
+
+  // แปลงวันที่และเวลาที่กรอกในโซนเวลาไทย (UTC+7) เป็น Timestamp (ms) ที่แม่นยำไม่ขึ้นกับโซนเวลาเครื่อง
+  function parseThaiDateTimeToMs(str) {
+    const regex = /^(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?$/;
+    const match = str.match(regex);
+    if (!match) return null;
+
+    const day = parseInt(match[1], 10);
+    const month = parseInt(match[2], 10);
+    let year = parseInt(match[3], 10);
+    const hour = parseInt(match[4], 10);
+    const minute = parseInt(match[5], 10);
+    const second = match[6] ? parseInt(match[6], 10) : 0;
+
+    if (year > 2400) {
+      year -= 543;
+    }
+
+    if (month < 1 || month > 12 || day < 1 || day > 31 || hour > 23 || minute > 59 || second > 59) {
+      return null;
+    }
+
+    const checkUtc = new Date(Date.UTC(year, month - 1, day, hour, minute, second));
+    if (
+      checkUtc.getUTCFullYear() !== year ||
+      checkUtc.getUTCMonth() !== month - 1 ||
+      checkUtc.getUTCDate() !== day ||
+      checkUtc.getUTCHours() !== hour ||
+      checkUtc.getUTCMinutes() !== minute ||
+      checkUtc.getUTCSeconds() !== second
+    ) {
+      return null;
+    }
+
+    // เวลา UTC+7 จะเกิดก่อนเวลา UTC 7 ชั่วโมง ดังนั้นเวลา UTC แท้จริง = เวลาที่สมมติเป็น UTC ลบด้วย 7 ชั่วโมง
+    return checkUtc.getTime() - THAI_OFFSET_MS;
+  }
+
+  function formatBreakdown(ms) {
+    const totalMinutes = Math.floor(Math.abs(ms) / (1000 * 60));
+    const days = Math.floor(totalMinutes / (60 * 24));
+    const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
+    const minutes = totalMinutes % 60;
+    return { days, hours, minutes, totalMinutes };
+  }
+
+  function check90Days() {
+    const rawVal = document.getElementById('dateTimeInput').value.trim();
+    const popup = document.getElementById('popupResult');
+
+    if (!rawVal) {
+      popup.style.display = 'none';
+      return;
+    }
+
+    const inputMs = parseThaiDateTimeToMs(rawVal);
+
+    if (inputMs === null) {
+      popup.className = 'popup-box popup-warn';
+      popup.innerHTML = `⚠️ รูปแบบวันที่ไม่ถูกต้อง กรุณาวางในรูปแบบ <b>12/12/2026 01:27</b>`;
+      popup.style.display = 'block';
+      return;
+    }
+
+    const nowMs = Date.now();
+    const diffMs = nowMs - inputMs;
+    const ninetyDaysMs = 90 * 24 * 60 * 60 * 1000;
+    const passed = formatBreakdown(diffMs);
+
+    if (diffMs < 0) {
+      popup.className = 'popup-box popup-red';
+      popup.innerHTML = `
+        <div class="status-title">❌ ยังมีการเคลื่อนไหวอยู่ ไม่เข้าเงื่อนไข ไม่สามารถย้ายได้</div>
+        <div class="duration-detail" style="margin-bottom:0;">(วันที่ที่ระบุยังไม่ถึงเวลาปัจจุบันตามเวลาไทย)</div>
+      `;
+    } else if (diffMs < ninetyDaysMs) {
+      const remainMs = ninetyDaysMs - diffMs;
+      const remain = formatBreakdown(remainMs);
+      popup.className = 'popup-box popup-red';
+      popup.innerHTML = `
+        <div class="status-title">❌ ยังมีการเคลื่อนไหวอยู่ ไม่เข้าเงื่อนไข ไม่สามารถย้ายได้</div>
+        <div class="duration-detail" style="margin-bottom:0;">
+          ผ่านมาแล้ว <b>${passed.days} วัน ${passed.hours} ชั่วโมง ${passed.minutes} นาที</b> (ขาดอีก <b>${remain.days} วัน ${remain.hours} ชม. ${remain.minutes} นาที</b> จะครบ 90 วัน)
+        </div>
+      `;
+    } else {
+      popup.className = 'popup-box popup-green';
+      popup.innerHTML = `
+        <div class="status-title">✅ ไม่เคลื่อนไหวเกิน 3 เดือน สามารถย้ายได้</div>
+        <div class="duration-detail">ผ่านมาแล้วทั้งหมด <b>${passed.days} วัน ${passed.hours} ชั่วโมง ${passed.minutes} นาที</b></div>
+        <div class="copy-area">
+          <pre class="copy-text" id="textToCopy">${templateText}</pre>
+          <button class="btn-copy" id="copyBtn" onclick="copyTemplate()">
+            📋 คัดลอกข้อความ
+          </button>
+        </div>
+      `;
+    }
+
+    popup.style.display = 'block';
+  }
+
+  function copyTemplate() {
+    const text = document.getElementById('textToCopy').innerText;
+    const btn = document.getElementById('copyBtn');
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(() => showCopiedState(btn));
+    } else {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.position = "fixed";
+      textArea.style.left = "-9999px";
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        showCopiedState(btn);
+      } catch (err) {
+        alert('ไม่สามารถคัดลอกอัตโนมัติได้ กรุณากด Ctrl+C');
+      }
+      document.body.removeChild(textArea);
+    }
+  }
+
+  function showCopiedState(btn) {
+    btn.classList.add('copied');
+    btn.innerHTML = '✔️ คัดลอกเรียบร้อยแล้ว';
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.innerHTML = '📋 คัดลอกข้อความ';
+    }, 2000);
+  }
+</script>
+
+</body>
+</html>
