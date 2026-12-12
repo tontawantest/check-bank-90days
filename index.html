@@ -43,17 +43,21 @@
   }
   textarea {
     width: 100%;
-    min-height: 105px;
-    padding: 11px 14px;
+    height: 44px;
+    min-height: 44px;
+    max-height: 260px;
+    padding: 10px 14px;
     border: 1.5px solid #cbd5e1;
     border-radius: 10px;
     font-size: 13.5px;
     color: #1e293b;
-    line-height: 1.55;
-    resize: vertical;
+    line-height: 22px;
+    resize: none;
+    overflow-y: hidden;
     outline: none;
-    transition: all 0.2s;
+    transition: border-color 0.2s, box-shadow 0.2s;
     margin-bottom: 10px;
+    display: block;
   }
   textarea:focus {
     border-color: #2563eb;
@@ -222,7 +226,7 @@
   <div class="header-title">ตรวจสอบสถานะเคลื่อนไหว (90 วัน)</div>
   <div class="header-sub">เวลาไทย (UTC+7)</div>
 
-  <textarea id="dateTimeInput" placeholder="วางได้หลายบรรทัด เช่น:&#10;12/09/2026 02:32&#10;12/12/2026 01:27" oninput="autoCheck()" onpaste="setTimeout(autoCheck, 15)"></textarea>
+  <textarea id="dateTimeInput" rows="1" onkeydown="handleKeyDown(event)" oninput="handleInput()" onpaste="setTimeout(handleInput, 15)"></textarea>
 
   <div class="btn-row">
     <button class="btn-check" onclick="check90Days()">ตรวจสอบเงื่อนไข</button>
@@ -237,8 +241,29 @@
   const existingMemberText = `จากการตรวจสอบ คุณพี่เป็นสมาชิกกับน้องอยู่แล้วนะคะ\n\nไม่ทราบว่าจำ"ยูสเซอร์"และ"รหัสผ่าน"ที่เคยใช้งานได้ไหมคะ`;
   const THAI_OFFSET_MS = 7 * 60 * 60 * 1000;
   const NINETY_DAYS_MS = 90 * 24 * 60 * 60 * 1000;
+  const SINGLE_LINE_HEIGHT = 44;
 
-  function autoCheck() {
+  function resizeTextarea() {
+    const el = document.getElementById('dateTimeInput');
+    el.style.height = `${SINGLE_LINE_HEIGHT}px`;
+    const nextHeight = Math.min(260, Math.max(SINGLE_LINE_HEIGHT, el.scrollHeight));
+    el.style.height = `${nextHeight}px`;
+    el.style.overflowY = el.scrollHeight > 260 ? 'auto' : 'hidden';
+  }
+
+  function handleKeyDown(e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      check90Days();
+      return;
+    }
+    if (e.key === 'Enter' && e.shiftKey) {
+      setTimeout(resizeTextarea, 0);
+    }
+  }
+
+  function handleInput() {
+    resizeTextarea();
     const val = document.getElementById('dateTimeInput').value.trim();
     if (!val) {
       document.getElementById('resultsList').innerHTML = '';
@@ -254,6 +279,7 @@
   function clearInput() {
     const input = document.getElementById('dateTimeInput');
     input.value = '';
+    resizeTextarea();
     input.focus();
     document.getElementById('resultsList').innerHTML = '';
   }
