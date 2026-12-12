@@ -123,7 +123,7 @@
     color: #dc2626;
     font-weight: 600;
     font-size: 13.5px;
-    margin-bottom: 3px;
+    margin-bottom: 4px;
   }
   .card-green {
     background: #f0fdf4;
@@ -134,7 +134,7 @@
     color: #16a34a;
     font-weight: 600;
     font-size: 13.5px;
-    margin-bottom: 3px;
+    margin-bottom: 4px;
   }
   .card-warn {
     background: #fffbeb;
@@ -142,16 +142,14 @@
     color: #92400e;
     font-size: 12.5px;
   }
-  .raw-line {
-    font-size: 11.5px;
-    font-weight: 600;
-    opacity: 0.75;
-    margin-bottom: 2px;
-  }
   .duration-detail {
     font-size: 12px;
-    opacity: 0.9;
-    line-height: 1.5;
+    opacity: 0.92;
+    line-height: 1.55;
+  }
+  .duration-sub {
+    display: block;
+    margin-top: 2px;
   }
   .copy-area {
     background: #ffffff;
@@ -378,7 +376,7 @@
       if (inputMs === null) {
         html += `
           <div class="result-card card-warn">
-            <div class="raw-line">บรรทัดที่ ${idx + 1}: ${safeLine}</div>
+            <div>บรรทัดที่ ${idx + 1}: ${safeLine}</div>
             <div>⚠️ รูปแบบวันที่ไม่ถูกต้อง กรุณาวางในรูปแบบ <b>12/12/2026 01:27</b></div>
           </div>
         `;
@@ -392,9 +390,10 @@
       if (diffMs < 0) {
         html += `
           <div class="result-card card-red">
-            <div class="raw-line">ข้อมูล: ${safeLine}</div>
             <div class="status-title">❌ ยังมีการเคลื่อนไหวอยู่ ไม่เข้าเงื่อนไข ไม่สามารถย้ายได้</div>
-            <div class="duration-detail">(วันที่ที่ระบุยังไม่ถึงเวลาปัจจุบันตามเวลาไทย)</div>
+            <div class="duration-detail">
+              <span class="duration-sub">(วันที่ที่ระบุยังไม่ถึงเวลาปัจจุบันตามเวลาไทย)</span>
+            </div>
             ${renderRedCopyBox(idx)}
           </div>
         `;
@@ -402,10 +401,10 @@
         const remain = formatBreakdown(NINETY_DAYS_MS - diffMs);
         html += `
           <div class="result-card card-red">
-            <div class="raw-line">ข้อมูล: ${safeLine}</div>
             <div class="status-title">❌ ยังมีการเคลื่อนไหวอยู่ ไม่เข้าเงื่อนไข ไม่สามารถย้ายได้</div>
             <div class="duration-detail">
-              ผ่านมาแล้ว <b>${passed.days} วัน ${passed.hours} ชั่วโมง ${passed.minutes} นาที</b> · ขาดอีก <b>${remain.days} วัน ${remain.hours} ชม. ${remain.minutes} นาที</b> (ครบ 90 วันวันที่ ${dueDateStr} น.)
+              ผ่านมาแล้ว <b>${passed.days} วัน ${passed.hours} ชั่วโมง ${passed.minutes} นาที</b>
+              <span class="duration-sub">(ขาดอีก <b>${remain.days} วัน ${remain.hours} ชม. ${remain.minutes} นาที</b> · ครบ 90 วันวันที่ ${dueDateStr} น.)</span>
             </div>
             ${renderRedCopyBox(idx)}
           </div>
@@ -415,10 +414,10 @@
         const btnId = `copyBtn_${idx}`;
         html += `
           <div class="result-card card-green">
-            <div class="raw-line">ข้อมูล: ${safeLine}</div>
             <div class="status-title">✅ ไม่เคลื่อนไหวเกิน 3 เดือน สามารถย้ายได้</div>
             <div class="duration-detail">
-              ผ่านมาแล้วทั้งหมด <b>${passed.days} วัน ${passed.hours} ชั่วโมง ${passed.minutes} นาที</b> (ครบ 90 วันตั้งแต่วันที่ ${dueDateStr} น.)
+              ผ่านมาแล้วทั้งหมด <b>${passed.days} วัน ${passed.hours} ชั่วโมง ${passed.minutes} นาที</b>
+              <span class="duration-sub">(ครบ 90 วันตั้งแต่วันที่ ${dueDateStr} น.)</span>
             </div>
             <div class="copy-area">
               <pre class="copy-text" id="${copyId}">${templateText}</pre>
