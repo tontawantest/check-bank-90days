@@ -22,8 +22,8 @@
     border-radius: 16px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
     width: 100%;
-    max-width: 440px;
-    padding: 22px;
+    max-width: 460px;
+    padding: 20px;
     color: #1e293b;
   }
   .header-title {
@@ -38,26 +38,45 @@
   .header-sub {
     font-size: 12px;
     color: #64748b;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
+    line-height: 1.5;
   }
-  .input-group {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-  input[type="text"] {
-    flex: 1;
+  textarea {
+    width: 100%;
+    min-height: 105px;
     padding: 11px 14px;
     border: 1.5px solid #cbd5e1;
     border-radius: 10px;
-    font-size: 14px;
+    font-size: 13.5px;
     color: #1e293b;
+    line-height: 1.55;
+    resize: vertical;
     outline: none;
     transition: all 0.2s;
+    margin-bottom: 10px;
   }
-  input[type="text"]:focus {
+  textarea:focus {
     border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  }
+  .btn-row {
+    display: flex;
+    gap: 8px;
+  }
+  .btn-check {
+    flex: 1;
+    padding: 10px 14px;
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-check:hover {
+    background: #1d4ed8;
   }
   .btn-clear {
     background: #f1f5f9;
@@ -74,100 +93,92 @@
     background: #e2e8f0;
     color: #0f172a;
   }
-  .btn-check {
-    width: 100%;
-    padding: 11px;
-    background: #2563eb;
-    color: #ffffff;
-    border: none;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background 0.2s;
-  }
-  .btn-check:hover {
-    background: #1d4ed8;
-  }
 
-  /* แถบแจ้งเตือนด้านล่าง (Popup Card) */
-  .popup-box {
-    margin-top: 18px;
-    padding: 16px;
+  /* รายการผลลัพธ์แต่ละบรรทัด */
+  .results-list {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .result-card {
+    padding: 13px 14px;
     border-radius: 12px;
-    display: none;
-    animation: slideUp 0.25s ease-out;
+    animation: slideUp 0.2s ease-out;
   }
   @keyframes slideUp {
-    from { opacity: 0; transform: translateY(8px); }
+    from { opacity: 0; transform: translateY(6px); }
     to { opacity: 1; transform: translateY(0); }
   }
-
-  /* โทนสีแดง (ไม่ถึง 90 วัน) */
-  .popup-red {
+  .card-red {
     background: #fef2f2;
     border: 1.5px solid #fecaca;
     color: #991b1b;
   }
-  .popup-red .status-title {
+  .card-red .status-title {
     color: #dc2626;
     font-weight: 600;
-    font-size: 14px;
-    margin-bottom: 4px;
+    font-size: 13.5px;
+    margin-bottom: 3px;
   }
-
-  /* โทนสีเขียว (ถึง 90 วันหรือมากกว่า) */
-  .popup-green {
+  .card-green {
     background: #f0fdf4;
     border: 1.5px solid #bbf7d0;
     color: #166534;
   }
-  .popup-green .status-title {
+  .card-green .status-title {
     color: #16a34a;
     font-weight: 600;
-    font-size: 14px;
-    margin-bottom: 4px;
+    font-size: 13.5px;
+    margin-bottom: 3px;
   }
-
-  /* โทนสีเหลือง (กรอกรูปแบบผิด) */
-  .popup-warn {
+  .card-warn {
     background: #fffbeb;
     border: 1.5px solid #fde68a;
     color: #92400e;
-    font-size: 13px;
+    font-size: 12.5px;
   }
-
+  .raw-line {
+    font-size: 11.5px;
+    font-weight: 600;
+    opacity: 0.75;
+    margin-bottom: 2px;
+  }
   .duration-detail {
     font-size: 12px;
-    opacity: 0.85;
-    margin-bottom: 10px;
+    opacity: 0.9;
+    line-height: 1.5;
   }
-
-  /* กล่องข้อความสำหรับคัดลอก */
   .copy-area {
     background: #ffffff;
     border: 1px solid #86efac;
     border-radius: 8px;
-    padding: 12px;
-    margin-top: 10px;
-    position: relative;
+    padding: 10px 12px;
+    margin-top: 9px;
+  }
+  .copy-area-red {
+    background: #ffffff;
+    border: 1px solid #fca5a5;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-top: 9px;
   }
   .copy-text {
-    font-size: 13px;
+    font-size: 12.5px;
     color: #1e293b;
-    line-height: 1.6;
+    line-height: 1.55;
     white-space: pre-line;
     margin: 0;
   }
   .btn-copy {
-    margin-top: 10px;
+    margin-top: 8px;
     width: 100%;
-    padding: 8px 12px;
+    padding: 7px 10px;
     background: #16a34a;
     color: #ffffff;
     border: none;
-    border-radius: 8px;
-    font-size: 13px;
+    border-radius: 7px;
+    font-size: 12.5px;
     font-weight: 500;
     cursor: pointer;
     display: flex;
@@ -179,7 +190,28 @@
   .btn-copy:hover {
     background: #15803d;
   }
-  .btn-copy.copied {
+  .btn-copy-red {
+    margin-top: 8px;
+    width: 100%;
+    padding: 7px 10px;
+    background: #dc2626;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background 0.2s;
+  }
+  .btn-copy-red:hover {
+    background: #b91c1c;
+  }
+  .btn-copy.copied,
+  .btn-copy-red.copied {
     background: #0f172a;
   }
 </style>
@@ -188,29 +220,34 @@
 
 <div class="container">
   <div class="header-title">ตรวจสอบสถานะเคลื่อนไหว (90 วัน)</div>
-  <div class="header-sub">วางวันที่และเวลา (เวลาไทย UTC+7) รูปแบบ วว/ดด/ปปปป ชม:นท (เช่น 12/12/2026 01:27)</div>
+  <div class="header-sub">เวลาไทย (UTC+7)</div>
 
-  <div class="input-group">
-    <input type="text" id="dateTimeInput" placeholder="เช่น 12/12/2026 01:27" oninput="autoCheck()" onpaste="setTimeout(autoCheck, 10)">
+  <textarea id="dateTimeInput" placeholder="วางได้หลายบรรทัด เช่น:&#10;12/09/2026 02:32&#10;12/12/2026 01:27" oninput="autoCheck()" onpaste="setTimeout(autoCheck, 15)"></textarea>
+
+  <div class="btn-row">
+    <button class="btn-check" onclick="check90Days()">ตรวจสอบเงื่อนไข</button>
     <button class="btn-clear" onclick="clearInput()" title="ล้างค่า">ล้าง</button>
   </div>
 
-  <button class="btn-check" onclick="check90Days()">ตรวจสอบเงื่อนไข</button>
-
-  <!-- ป๊อปอัพแจ้งเตือนด้านล่าง -->
-  <div id="popupResult" class="popup-box"></div>
+  <div id="resultsList" class="results-list"></div>
 </div>
 
 <script>
   const templateText = `ย้าย ไม่เคลื่อนไหวเกิน 3 เดือน\n-เคลื่อนไหวล่าสุด/\n-แหล่งที่มาเก่า/`;
+  const existingMemberText = `จากการตรวจสอบ คุณพี่เป็นสมาชิกกับน้องอยู่แล้วนะคะ\n\nไม่ทราบว่าจำ"ยูสเซอร์"และ"รหัสผ่าน"ที่เคยใช้งานได้ไหมคะ`;
   const THAI_OFFSET_MS = 7 * 60 * 60 * 1000;
+  const NINETY_DAYS_MS = 90 * 24 * 60 * 60 * 1000;
 
   function autoCheck() {
     const val = document.getElementById('dateTimeInput').value.trim();
-    if (val.length >= 15) {
+    if (!val) {
+      document.getElementById('resultsList').innerHTML = '';
+      return;
+    }
+    const lines = val.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    const hasReadyLine = lines.some(l => l.length >= 15);
+    if (hasReadyLine) {
       check90Days();
-    } else if (val.length === 0) {
-      document.getElementById('popupResult').style.display = 'none';
     }
   }
 
@@ -218,10 +255,9 @@
     const input = document.getElementById('dateTimeInput');
     input.value = '';
     input.focus();
-    document.getElementById('popupResult').style.display = 'none';
+    document.getElementById('resultsList').innerHTML = '';
   }
 
-  // แปลงวันที่และเวลาที่กรอกในโซนเวลาไทย (UTC+7) เป็น Timestamp (ms) ที่แม่นยำไม่ขึ้นกับโซนเวลาเครื่อง
   function parseThaiDateTimeToMs(str) {
     const regex = /^(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?$/;
     const match = str.match(regex);
@@ -254,8 +290,17 @@
       return null;
     }
 
-    // เวลา UTC+7 จะเกิดก่อนเวลา UTC 7 ชั่วโมง ดังนั้นเวลา UTC แท้จริง = เวลาที่สมมติเป็น UTC ลบด้วย 7 ชั่วโมง
     return checkUtc.getTime() - THAI_OFFSET_MS;
+  }
+
+  function formatThaiDateTime(utcMs) {
+    const thaiDate = new Date(utcMs + THAI_OFFSET_MS);
+    const dd = String(thaiDate.getUTCDate()).padStart(2, '0');
+    const mm = String(thaiDate.getUTCMonth() + 1).padStart(2, '0');
+    const yyyy = thaiDate.getUTCFullYear();
+    const hh = String(thaiDate.getUTCHours()).padStart(2, '0');
+    const min = String(thaiDate.getUTCMinutes()).padStart(2, '0');
+    return `${dd}/${mm}/${yyyy} ${hh}:${min}`;
   }
 
   function formatBreakdown(ms) {
@@ -263,68 +308,109 @@
     const days = Math.floor(totalMinutes / (60 * 24));
     const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
     const minutes = totalMinutes % 60;
-    return { days, hours, minutes, totalMinutes };
+    return { days, hours, minutes };
+  }
+
+  function escapeHtml(str) {
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderRedCopyBox(idx) {
+    const copyId = `copyRedText_${idx}`;
+    const btnId = `copyRedBtn_${idx}`;
+    return `
+      <div class="copy-area-red">
+        <pre class="copy-text" id="${copyId}">${escapeHtml(existingMemberText)}</pre>
+        <button class="btn-copy-red" id="${btnId}" onclick="copyTemplate('${copyId}', '${btnId}')">
+          📋 คัดลอกข้อความ
+        </button>
+      </div>
+    `;
   }
 
   function check90Days() {
-    const rawVal = document.getElementById('dateTimeInput').value.trim();
-    const popup = document.getElementById('popupResult');
+    const rawVal = document.getElementById('dateTimeInput').value;
+    const resultsList = document.getElementById('resultsList');
+    const lines = rawVal.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
 
-    if (!rawVal) {
-      popup.style.display = 'none';
-      return;
-    }
-
-    const inputMs = parseThaiDateTimeToMs(rawVal);
-
-    if (inputMs === null) {
-      popup.className = 'popup-box popup-warn';
-      popup.innerHTML = `⚠️ รูปแบบวันที่ไม่ถูกต้อง กรุณาวางในรูปแบบ <b>12/12/2026 01:27</b>`;
-      popup.style.display = 'block';
+    if (lines.length === 0) {
+      resultsList.innerHTML = '';
       return;
     }
 
     const nowMs = Date.now();
-    const diffMs = nowMs - inputMs;
-    const ninetyDaysMs = 90 * 24 * 60 * 60 * 1000;
-    const passed = formatBreakdown(diffMs);
+    let html = '';
 
-    if (diffMs < 0) {
-      popup.className = 'popup-box popup-red';
-      popup.innerHTML = `
-        <div class="status-title">❌ ยังมีการเคลื่อนไหวอยู่ ไม่เข้าเงื่อนไข ไม่สามารถย้ายได้</div>
-        <div class="duration-detail" style="margin-bottom:0;">(วันที่ที่ระบุยังไม่ถึงเวลาปัจจุบันตามเวลาไทย)</div>
-      `;
-    } else if (diffMs < ninetyDaysMs) {
-      const remainMs = ninetyDaysMs - diffMs;
-      const remain = formatBreakdown(remainMs);
-      popup.className = 'popup-box popup-red';
-      popup.innerHTML = `
-        <div class="status-title">❌ ยังมีการเคลื่อนไหวอยู่ ไม่เข้าเงื่อนไข ไม่สามารถย้ายได้</div>
-        <div class="duration-detail" style="margin-bottom:0;">
-          ผ่านมาแล้ว <b>${passed.days} วัน ${passed.hours} ชั่วโมง ${passed.minutes} นาที</b> (ขาดอีก <b>${remain.days} วัน ${remain.hours} ชม. ${remain.minutes} นาที</b> จะครบ 90 วัน)
-        </div>
-      `;
-    } else {
-      popup.className = 'popup-box popup-green';
-      popup.innerHTML = `
-        <div class="status-title">✅ ไม่เคลื่อนไหวเกิน 3 เดือน สามารถย้ายได้</div>
-        <div class="duration-detail">ผ่านมาแล้วทั้งหมด <b>${passed.days} วัน ${passed.hours} ชั่วโมง ${passed.minutes} นาที</b></div>
-        <div class="copy-area">
-          <pre class="copy-text" id="textToCopy">${templateText}</pre>
-          <button class="btn-copy" id="copyBtn" onclick="copyTemplate()">
-            📋 คัดลอกข้อความ
-          </button>
-        </div>
-      `;
-    }
+    lines.forEach((line, idx) => {
+      const inputMs = parseThaiDateTimeToMs(line);
+      const safeLine = escapeHtml(line);
 
-    popup.style.display = 'block';
+      if (inputMs === null) {
+        html += `
+          <div class="result-card card-warn">
+            <div class="raw-line">บรรทัดที่ ${idx + 1}: ${safeLine}</div>
+            <div>⚠️ รูปแบบวันที่ไม่ถูกต้อง กรุณาวางในรูปแบบ <b>12/12/2026 01:27</b></div>
+          </div>
+        `;
+        return;
+      }
+
+      const diffMs = nowMs - inputMs;
+      const passed = formatBreakdown(diffMs);
+      const dueDateStr = formatThaiDateTime(inputMs + NINETY_DAYS_MS);
+
+      if (diffMs < 0) {
+        html += `
+          <div class="result-card card-red">
+            <div class="raw-line">ข้อมูล: ${safeLine}</div>
+            <div class="status-title">❌ ยังมีการเคลื่อนไหวอยู่ ไม่เข้าเงื่อนไข ไม่สามารถย้ายได้</div>
+            <div class="duration-detail">(วันที่ที่ระบุยังไม่ถึงเวลาปัจจุบันตามเวลาไทย)</div>
+            ${renderRedCopyBox(idx)}
+          </div>
+        `;
+      } else if (diffMs < NINETY_DAYS_MS) {
+        const remain = formatBreakdown(NINETY_DAYS_MS - diffMs);
+        html += `
+          <div class="result-card card-red">
+            <div class="raw-line">ข้อมูล: ${safeLine}</div>
+            <div class="status-title">❌ ยังมีการเคลื่อนไหวอยู่ ไม่เข้าเงื่อนไข ไม่สามารถย้ายได้</div>
+            <div class="duration-detail">
+              ผ่านมาแล้ว <b>${passed.days} วัน ${passed.hours} ชั่วโมง ${passed.minutes} นาที</b> · ขาดอีก <b>${remain.days} วัน ${remain.hours} ชม. ${remain.minutes} นาที</b> (ครบ 90 วันวันที่ ${dueDateStr} น.)
+            </div>
+            ${renderRedCopyBox(idx)}
+          </div>
+        `;
+      } else {
+        const copyId = `copyText_${idx}`;
+        const btnId = `copyBtn_${idx}`;
+        html += `
+          <div class="result-card card-green">
+            <div class="raw-line">ข้อมูล: ${safeLine}</div>
+            <div class="status-title">✅ ไม่เคลื่อนไหวเกิน 3 เดือน สามารถย้ายได้</div>
+            <div class="duration-detail">
+              ผ่านมาแล้วทั้งหมด <b>${passed.days} วัน ${passed.hours} ชั่วโมง ${passed.minutes} นาที</b> (ครบ 90 วันตั้งแต่วันที่ ${dueDateStr} น.)
+            </div>
+            <div class="copy-area">
+              <pre class="copy-text" id="${copyId}">${templateText}</pre>
+              <button class="btn-copy" id="${btnId}" onclick="copyTemplate('${copyId}', '${btnId}')">
+                📋 คัดลอกข้อความ
+              </button>
+            </div>
+          </div>
+        `;
+      }
+    });
+
+    resultsList.innerHTML = html;
   }
 
-  function copyTemplate() {
-    const text = document.getElementById('textToCopy').innerText;
-    const btn = document.getElementById('copyBtn');
+  function copyTemplate(textId, btnId) {
+    const text = document.getElementById(textId).innerText;
+    const btn = document.getElementById(btnId);
 
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(() => showCopiedState(btn));
