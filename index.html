@@ -142,6 +142,12 @@
     color: #92400e;
     font-size: 12.5px;
   }
+  .raw-line {
+    font-size: 11.5px;
+    font-weight: 600;
+    opacity: 0.78;
+    margin-bottom: 3px;
+  }
   .duration-detail {
     font-size: 12px;
     opacity: 0.92;
@@ -376,7 +382,7 @@
       if (inputMs === null) {
         html += `
           <div class="result-card card-warn">
-            <div>บรรทัดที่ ${idx + 1}: ${safeLine}</div>
+            <div class="raw-line">ข้อมูล: ${safeLine}</div>
             <div>⚠️ รูปแบบวันที่ไม่ถูกต้อง กรุณาวางในรูปแบบ <b>12/12/2026 01:27</b></div>
           </div>
         `;
@@ -390,6 +396,7 @@
       if (diffMs < 0) {
         html += `
           <div class="result-card card-red">
+            <div class="raw-line">ข้อมูล: ${safeLine}</div>
             <div class="status-title">❌ ยังมีการเคลื่อนไหวอยู่ ไม่เข้าเงื่อนไข ไม่สามารถย้ายได้</div>
             <div class="duration-detail">
               <span class="duration-sub">(วันที่ที่ระบุยังไม่ถึงเวลาปัจจุบันตามเวลาไทย)</span>
@@ -401,6 +408,7 @@
         const remain = formatBreakdown(NINETY_DAYS_MS - diffMs);
         html += `
           <div class="result-card card-red">
+            <div class="raw-line">ข้อมูล: ${safeLine}</div>
             <div class="status-title">❌ ยังมีการเคลื่อนไหวอยู่ ไม่เข้าเงื่อนไข ไม่สามารถย้ายได้</div>
             <div class="duration-detail">
               ผ่านมาแล้ว <b>${passed.days} วัน ${passed.hours} ชั่วโมง ${passed.minutes} นาที</b>
@@ -414,6 +422,7 @@
         const btnId = `copyBtn_${idx}`;
         html += `
           <div class="result-card card-green">
+            <div class="raw-line">ข้อมูล: ${safeLine}</div>
             <div class="status-title">✅ ไม่เคลื่อนไหวเกิน 3 เดือน สามารถย้ายได้</div>
             <div class="duration-detail">
               ผ่านมาแล้วทั้งหมด <b>${passed.days} วัน ${passed.hours} ชั่วโมง ${passed.minutes} นาที</b>
